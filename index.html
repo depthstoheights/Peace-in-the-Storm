@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peace in the Storm</title>
+  <style>
+    body { 
+      font-family: 'Georgia', serif; 
+      text-align: center; 
+      margin: 0; 
+      padding: 0; 
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #333;
+      min-height: 100vh;
+    }
+    .screen { 
+      display: none; 
+      padding: 20px; 
+      max-width: 600px; 
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      margin-top: 20px;
+      margin-bottom: 80px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+    .active { display: block; }
+    .nav-bar { 
+      position: fixed; 
+      bottom: 0; 
+      width: 100%; 
+      background: #2c3e50; 
+      color: #fff; 
+      padding: 15px; 
+      display: flex; 
+      justify-content: space-around;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+    }
+    button { 
+      padding: 12px 20px; 
+      border: none; 
+      border-radius: 25px; 
+      margin: 8px; 
+      cursor: pointer; 
+      font-size: 16px;
+      background: #3498db;
+      color: white;
+      transition: all 0.3s ease;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #2980b9;
+      transform: translateY(-2px);
+    }
+    .crisis-button {
+      background: #e74c3c !important;
+      font-size: 18px;
+      padding: 15px 25px;
+    }
+    .crisis-button:hover {
+      background: #c0392b !important;
+    }
+    #infoBox { 
+      display: none; 
+      background: #fff; 
+      border: 2px solid #3498db; 
+      padding: 20px; 
+      margin: 20px; 
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    .verse {
+      background: #f8f9fa;
+      border-left: 4px solid #3498db;
+      padding: 15px;
+      margin: 20px 0;
+      font-style: italic;
+      border-radius: 5px;
+    }
+    .breathing-circle {
+      width: 150px;
+      height: 150px;
+      border: 4px solid #3498db;
+      border-radius: 50%;
+      margin: 20px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: bold;
+      transition: all 4s ease-in-out;
+    }
+    .breathe-in {
+      transform: scale(1.3);
+      background: rgba(52, 152, 219, 0.2);
+    }
+    .breathe-out {
+      transform: scale(1);
+      background: rgba(52, 152, 219, 0.1);
+    }
+    .prayer-prompt {
+      background: #e8f5e8;
+      border: 2px solid #27ae60;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 8px;
+    }
+    h1 { color: #2c3e50; margin-bottom: 10px; }
+    h2 { color: #34495e; }
+    .small-text { font-size: 14px; color: #7f8c8d; }
+  </style>
+</head>
+<body>
+  <!-- Crisis Hook -->
+  <div id="screen1" class="screen active">
+    <h1>🕊️ You Are Not Alone</h1>
+    <p style="font-size: 18px; margin-bottom: 20px;">In this moment of overwhelm, God sees you and cares for you.</p>
+    
+    <div class="verse">
+      "Cast all your anxiety on him because he cares for you."<br>
+      <strong>- 1 Peter 5:7</strong>
+    </div>
+    
+    <p>Take a deep breath. You've taken the first step by reaching out. Let's walk through this together with God's help.</p>
+    
+    <button class="crisis-button" onclick="nextScreen()">I Need Help Now</button>
+    <br>
+    <button onclick="jumpToScreen(4)">I'm Here to Learn</button>
+  </div>
+
+  <!-- Immediate Relief -->
+  <div id="screen2" class="screen">
+    <h2>🫁 Breathe with Scripture</h2>
+    <p>Let's start with God's gift of breath. Follow the circle and pray with each breath:</p>
+    
+    <div id="breathingCircle" class="breathing-circle">Breathe</div>
+    
+    <div class="verse">
+      "The Lord your God is with you, the Mighty Warrior who saves. He will take great delight in you; in his love he will no longer rebuke you, but will rejoice over you with singing."<br>
+      <strong>- Zephaniah 3:17</strong>
+    </div>
+    
+    <p><strong>Breathe in:</strong> "Lord, you are with me"<br>
+    <strong>Breathe out:</strong> "I release this burden to you"</p>
+    
+    <button onclick="startBreathing()" id="breatheBtn">Start Breathing Exercise</button>
+    <button onclick="nextScreen()">Continue</button>
+  </div>
+
+  <!-- Prayer and Reflection -->
+  <div id="screen3" class="screen">
+    <h2>🙏 Grounding in Truth</h2>
+    <p>When we're overwhelmed, we need to remember what God says about us and our situation.</p>
+    
+    <div class="prayer-prompt">
+      <h3>A Prayer for This Moment:</h3>
+      <p style="text-align: left; font-style: italic;">
+        "Heavenly Father, I come to you feeling overwhelmed and anxious. You know every detail of what I'm facing. Help me to trust in your goodness and your plan. Give me your peace that surpasses all understanding. Remind me that you are in control and that you love me deeply. In Jesus' name, Amen."
+      </p>
+    </div>
+    
+    <div class="verse">
+      "And the peace of God, which transcends all understanding, will guard your hearts and your minds in Christ Jesus."<br>
+      <strong>- Philippians 4:7</strong>
+    </div>
+    
+    <p><strong>Remember:</strong> This feeling will pass. God is bigger than your circumstances. You are loved beyond measure.</p>
+    
+    <button onclick="nextScreen()">Next Steps</button>
+  </div>
+
+  <!-- Action Steps -->
+  <div id="screen4" class="screen">
+    <h2>🚶‍♀️ Moving Forward</h2>
+    <p>Here are some biblical steps to take when feeling overwhelmed:</p>
+    
+    <div style="text-align: left; max-width: 400px; margin: 0 auto;">
+      <p><strong>📖 Read God's Word:</strong> Psalm 23, Isaiah 41:10, Matthew 11:28-30</p>
+      <p><strong>🎵 Listen to Worship:</strong> Let praise shift your focus to God's goodness</p>
+      <p><strong>💬 Talk to Someone:</strong> A pastor, counselor, or trusted friend</p>
+      <p><strong>📝 Journal:</strong> Write your prayers and worries down</p>
+      <p><strong>🏃‍♂️ Take Care of Your Body:</strong> God's temple deserves care</p>
+    </div>
+    
+    <div class="verse">
+      "Come to me, all you who are weary and burdened, and I will give you rest."<br>
+      <strong>- Matthew 11:28</strong>
+    </div>
+    
+    <button onclick="goHome()">Start Over</button>
+  </div>
+
+  <!-- About + Support -->
+  <div id="screen5" class="screen">
+    <h2>About Peace in the Storm</h2>
+    <p><strong>Made by Justin — Depths to Heights</strong></p>
+    <p><a href="https://depthstoheights.org" target="_blank">depthstoheights.org</a></p>
+    
+    <div style="background: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; border-radius: 5px; margin: 20px 0;">
+      <p><strong>⚠️ Crisis Resources:</strong></p>
+      <p>If you are in crisis, please contact:</p>
+      <p><strong>988 Suicide & Crisis Lifeline:</strong> 988</p>
+      <p><strong>Crisis Text Line:</strong> Text HOME to 741741</p>
+      <p><strong>Emergency:</strong> 911</p>
+    </div>
+    
+    <p>This app provides spiritual comfort but is not a replacement for professional mental health care.</p>
+    
+    <p><a href="mailto:depthstoheights@gmail.com">depthstoheights@gmail.com</a></p>
+    <p><a href="https://www.paypal.com/donate/?hosted_button_id=8GRE7B8C3TP2U" target="_blank">Support this ministry</a></p>
+    <button onclick="goHome()">Return Home</button>
+  </div>
+
+  <!-- Navigation Bar -->
+  <div class="nav-bar">
+    <button onclick="goHome()">🏠 Home</button>
+    <button onclick="jumpToScreen(2)">🫁 Breathe</button>
+    <button onclick="jumpToScreen(3)">🙏 Pray</button>
+    <button onclick="toggleInfo()">ℹ️ About</button>
+  </div>
+
+  <!-- Info Box -->
+  <div id="infoBox">
+    <h3>How to Use Peace in the Storm</h3>
+    <p>This app is designed to provide immediate biblical comfort during moments of crisis or overwhelm.</p>
+    <p><strong>🚨 For Crisis:</strong> Start with "I Need Help Now" for immediate breathing exercises and scripture.</p>
+    <p><strong>📱 Install on Phone:</strong> On iPhone: tap share button → "Add to Home Screen". On Android: tap menu → "Add to Home Screen".</p>
+    <p><strong>🙏 Remember:</strong> God loves you and this feeling will pass. Seek professional help if needed.</p>
+    <button onclick="toggleInfo()">Close</button>
+  </div>
+
+  <script>
+    let current = 1;
+    let breathingActive = false;
+    
+    function nextScreen() {
+      document.getElementById("screen" + current).classList.remove("active");
+      current++;
+      if (current > 4) current = 1;
+      document.getElementById("screen" + current).classList.add("active");
+    }
+    
+    function jumpToScreen(screenNum) {
+      document.getElementById("screen" + current).classList.remove("active");
+      current = screenNum;
+      document.getElementById("screen" + current).classList.add("active");
+    }
+    
+    function goHome() {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      current = 1;
+      document.getElementById("screen1").classList.add("active");
+    }
+    
+    function toggleInfo() {
+      const info = document.getElementById("infoBox");
+      info.style.display = (info.style.display === "block") ? "none" : "block";
+    }
+    
+    function startBreathing() {
+      const circle = document.getElementById("breathingCircle");
+      const btn = document.getElementById("breatheBtn");
+      
+      if (!breathingActive) {
+        breathingActive = true;
+        btn.textContent = "Stop Breathing Exercise";
+        breathingCycle();
+      } else {
+        breathingActive = false;
+        btn.textContent = "Start Breathing Exercise";
+        circle.className = "breathing-circle";
+        circle.textContent = "Breathe";
+      }
+    }
+    
+    function breathingCycle() {
+      const circle = document.getElementById("breathingCircle");
+      
+      if (!breathingActive) return;
+      
+      // Breathe in
+      circle.textContent = "Breathe In";
+      circle.className = "breathing-circle breathe-in";
+      
+      setTimeout(() => {
+        if (!breathingActive) return;
+        // Breathe out
+        circle.textContent = "Breathe Out";
+        circle.className = "breathing-circle breathe-out";
+        
+        setTimeout(() => {
+          if (breathingActive) breathingCycle();
+        }, 4000);
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
